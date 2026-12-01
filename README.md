@@ -83,12 +83,12 @@ A welcome heading	<h1>
 A short sentence about myself	first <p>
 At least one emoji	🐳 and 😊
 
-###Why index.html? Web servers like Apache automatically look for a file named index.html when someone visits a site. That's why the file must have exactly that name.
+### Why index.html? Web servers like Apache automatically look for a file named index.html when someone visits a site. That's why the file must have exactly that name.
 
 <img width="1734" height="927" alt="Screenshot 2026-12-01 214545" src="https://github.com/user-attachments/assets/10a157d6-acf5-425a-9d3f-821ff08e11fc" />
 
 
-###Project folder
+### Project folder
 
 ## Task 3: Create the Dockerfile
 bash
