@@ -88,9 +88,9 @@ At least one emoji	🐳 and 😊
 <img width="1734" height="927" alt="Screenshot 2026-12-01 214545" src="https://github.com/user-attachments/assets/10a157d6-acf5-425a-9d3f-821ff08e11fc" />
 
 
-Project folder
+###Project folder
 
-##Task 3: Create the Dockerfile
+## Task 3: Create the Dockerfile
 bash
 nano Dockerfile
 
@@ -105,7 +105,7 @@ What does the FROM instruction do?
 
 FROM selects the existing image my image is built on top of. Here, httpd:2.4 is the official Apache web server image from Docker Hub. Apache is already installed and configured in it, so I don't have to install it myself. Every Dockerfile starts with FROM. (On Day 1, hello-world was someone else's finished image. Now I'm building on top of one.)
 
-### What does the COPY instruction do?
+###  What does the COPY instruction do?
 
 COPY takes a file from my computer (the build context folder) and places it inside the image at the path I give it.
 
