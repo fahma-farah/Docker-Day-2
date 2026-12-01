@@ -1,4 +1,4 @@
-# Docker-Day-2
+#Docker-Day-2
 Continuation of all you need to know about docker
 
 
@@ -6,19 +6,19 @@ Author: Fahma Farah
 
 Yesterday I ran someone else's container (hello-world). Today I built my own: I packaged a simple HTML page into a Docker image, ran it with Apache, and viewed it in my browser.
 
-Table of Contents
-Task 1: Research
-Task 2: Create the Workspace
-Task 3: Create the Dockerfile
-Task 4: Build the Docker Image
-Task 5: Run the Container
-Task 6: View in the Browser
-Task 7: Leave No Zombies (Cleanup)
+#Table of Contents
+##Task 1: Research
+##Task 2: Create the Workspace
+##Task 3: Create the Dockerfile
+##Task 4: Build the Docker Image
+##Task 5: Run the Container
+##Task 6: View in the Browser
+##Task 7: Leave No Zombies (Cleanup)
 Reflection
 Mistakes I Made and What I Learned
 Troubleshooting Log
 Command Cheat Sheet
-Task 1: Research
+##Task 1: Research
 What is the difference between a Docker Image and a Docker Container?
 
 A Docker image is a read-only template. It is the finished result of following a Dockerfile, and it holds everything needed to run an app: the base system, the software, and my files. An image on its own does nothing, it just sits there.
@@ -35,7 +35,7 @@ A Dockerfile is a plain text file of instructions that tells Docker exactly how 
 
 We need one because Docker can't guess what I want. It needs to know what to start from, what files to include, and how the app should run. The Dockerfile makes the build repeatable: anyone with the same Dockerfile gets the same image, on any machine. That solves the "it works on my machine" problem.
 
-Why can't Docker build an image without a Dockerfile?
+###Why can't Docker build an image without a Dockerfile?
 
 Because the Dockerfile is the only place Docker gets its instructions. Without it, Docker doesn't know which base image to start from or which files to put inside, so there is nothing to build. (By default docker build looks for a file named exactly Dockerfile, with a capital D and no extension, in the build context folder.)
 
@@ -43,7 +43,7 @@ What happens if you change your HTML file after building the image?
 
 Nothing changes in the running website. When I ran docker build, the COPY instruction put a copy of index.html into the image. The image is a snapshot taken at build time, so editing the original file on my computer doesn't touch the copy inside the image. To see the change I must rebuild the image and start a new container. (I tested this practically, see Reflection.)
 
-Task 2: Create the Workspace
+##Task 2: Create the Workspace
 
 I created a project folder and an index.html file using the nano text editor.
 
@@ -83,14 +83,14 @@ A welcome heading	<h1>
 A short sentence about myself	first <p>
 At least one emoji	🐳 and 😊
 
-Why index.html? Web servers like Apache automatically look for a file named index.html when someone visits a site. That's why the file must have exactly that name.
+###Why index.html? Web servers like Apache automatically look for a file named index.html when someone visits a site. That's why the file must have exactly that name.
 
 <img width="1734" height="927" alt="Screenshot 2026-12-01 214545" src="https://github.com/user-attachments/assets/10a157d6-acf5-425a-9d3f-821ff08e11fc" />
 
 
 Project folder
 
-Task 3: Create the Dockerfile
+##Task 3: Create the Dockerfile
 bash
 nano Dockerfile
 
@@ -105,7 +105,7 @@ What does the FROM instruction do?
 
 FROM selects the existing image my image is built on top of. Here, httpd:2.4 is the official Apache web server image from Docker Hub. Apache is already installed and configured in it, so I don't have to install it myself. Every Dockerfile starts with FROM. (On Day 1, hello-world was someone else's finished image. Now I'm building on top of one.)
 
-What does the COPY instruction do?
+###What does the COPY instruction do?
 
 COPY takes a file from my computer (the build context folder) and places it inside the image at the path I give it.
 
@@ -117,7 +117,7 @@ It doesn't. Docker has no idea. The knowledge lives inside the httpd image: its 
 
 This doesn't come from my operating system. The container has its own isolated filesystem.
 
-Task 4: Build the Docker Image
+##Task 4: Build the Docker Image
 bash
 docker build -t fahma-website .
 Part	Meaning
@@ -140,7 +140,7 @@ docker images
 
 Docker images
 
-Task 5: Run the Container
+##Task 5: Run the Container
 bash
 docker run -d -p 8080:80 --name fahma-container fahma-website
 Part	Meaning
@@ -179,7 +179,7 @@ I should see fahma-container with status Up and 0.0.0.0:8080->80/tcp in the port
 
 Docker ps
 
-Task 6: View in the Browser
+##Task 6: View in the Browser
 
 Open http://localhost:8080 in a browser.
 
@@ -216,7 +216,7 @@ docker rmi fahma-website         # 3. remove the custom image
 docker ps -a                     # 4. verify: no containers left
 docker images                    # 4. verify: my image is gone
 
-Why the order matters: an image can't be removed while a container (even a stopped one) still uses it, so the container goes first.
+###Why the order matters: an image can't be removed while a container (even a stopped one) still uses it, so the container goes first.
 
 <img width="1734" height="927" alt="Screenshot 2026-12-01 223343" src="https://github.com/user-attachments/assets/cda937c7-2705-4d6c-b4fc-bc3094a503ac" />
 
