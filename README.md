@@ -1,4 +1,4 @@
-#Docker-Day-2
+# Docker-Day-2
 Continuation of all you need to know about docker
 
 
@@ -6,14 +6,14 @@ Author: Fahma Farah
 
 Yesterday I ran someone else's container (hello-world). Today I built my own: I packaged a simple HTML page into a Docker image, ran it with Apache, and viewed it in my browser.
 
-#Table of Contents
-##Task 1: Research
-##Task 2: Create the Workspace
-##Task 3: Create the Dockerfile
-##Task 4: Build the Docker Image
-##Task 5: Run the Container
-##Task 6: View in the Browser
-##Task 7: Leave No Zombies (Cleanup)
+# Table of Contents
+## Task 1: Research
+## Task 2: Create the Workspace
+## Task 3: Create the Dockerfile
+## Task 4: Build the Docker Image
+## Task 5: Run the Container
+## Task 6: View in the Browser
+## Task 7: Leave No Zombies (Cleanup)
 Reflection
 Mistakes I Made and What I Learned
 Troubleshooting Log
@@ -39,18 +39,18 @@ We need one because Docker can't guess what I want. It needs to know what to sta
 
 Because the Dockerfile is the only place Docker gets its instructions. Without it, Docker doesn't know which base image to start from or which files to put inside, so there is nothing to build. (By default docker build looks for a file named exactly Dockerfile, with a capital D and no extension, in the build context folder.)
 
-What happens if you change your HTML file after building the image?
+### What happens if you change your HTML file after building the image?
 
 Nothing changes in the running website. When I ran docker build, the COPY instruction put a copy of index.html into the image. The image is a snapshot taken at build time, so editing the original file on my computer doesn't touch the copy inside the image. To see the change I must rebuild the image and start a new container. (I tested this practically, see Reflection.)
 
-##Task 2: Create the Workspace
+## Task 2: Create the Workspace
 
 I created a project folder and an index.html file using the nano text editor.
 
-bash
+```bash
 mkdir Day2 && cd Day2
 nano index.html
-
+```
 && means "run the second command only if the first one succeeded," so I end up inside Day2. In nano: Ctrl+O then Enter to save, Ctrl+X to exit.
 
 index.html:
@@ -105,7 +105,7 @@ What does the FROM instruction do?
 
 FROM selects the existing image my image is built on top of. Here, httpd:2.4 is the official Apache web server image from Docker Hub. Apache is already installed and configured in it, so I don't have to install it myself. Every Dockerfile starts with FROM. (On Day 1, hello-world was someone else's finished image. Now I'm building on top of one.)
 
-###What does the COPY instruction do?
+### What does the COPY instruction do?
 
 COPY takes a file from my computer (the build context folder) and places it inside the image at the path I give it.
 
@@ -117,7 +117,7 @@ It doesn't. Docker has no idea. The knowledge lives inside the httpd image: its 
 
 This doesn't come from my operating system. The container has its own isolated filesystem.
 
-##Task 4: Build the Docker Image
+## Task 4: Build the Docker Image
 bash
 docker build -t fahma-website .
 Part	Meaning
@@ -140,7 +140,7 @@ docker images
 
 Docker images
 
-##Task 5: Run the Container
+## Task 5: Run the Container
 bash
 docker run -d -p 8080:80 --name fahma-container fahma-website
 Part	Meaning
@@ -179,7 +179,7 @@ I should see fahma-container with status Up and 0.0.0.0:8080->80/tcp in the port
 
 Docker ps
 
-##Task 6: View in the Browser
+## Task 6: View in the Browser
 
 Open http://localhost:8080 in a browser.
 
@@ -205,7 +205,7 @@ Is my HTML file inside the image?	docker exec fahma-container cat /usr/local/apa
 
 Four checks
 
-Task 7: Leave No Zombies (Cleanup)
+## Task 7: Leave No Zombies (Cleanup)
 
 Done last, because it removes the evidence.
 
@@ -277,6 +277,6 @@ docker exec NAME COMMAND	Run a command inside a running container
 docker stop NAME	Stop a container
 docker rm NAME	Remove a container
 docker rmi NAME	Remove an image
-Summary 
+ ## Summary 
 
-A Docker image is a read-only template built from a Dockerfile, the text recipe Docker needs because it has no other instructions. A container is a running instance of an image, and one image can start many containers. My Dockerfile uses FROM httpd:2.4 to build on the official Apache image and COPY to place my index.html in /usr/local/apache2/htdocs/, where Apache serves files. I built the image with docker build -t fahma-website . and ran it with docker run -d -p 8080:80. The -p flag forwards my computer's port 8080 to Apache's port 80 inside the isolated container, so localhost:8080 shows my page. If I change the HTML after building, nothing changes until I rebuild, because the image holds a copy from build time.
+A Docker **image** is a read-only template built from a Dockerfile, the text recipe Docker needs because it has no other instructions. A container is a running instance of an image, and one image can start many containers. My Dockerfile uses FROM httpd:2.4 to build on the official Apache image and COPY to place my index.html in /usr/local/apache2/htdocs/, where Apache serves files. I built the image with docker build -t fahma-website . and ran it with docker run -d -p 8080:80. The -p flag forwards my computer's port 8080 to Apache's port 80 inside the isolated container, so localhost:8080 shows my page. If I change the HTML after building, nothing changes until I rebuild, because the image holds a copy from build time.
